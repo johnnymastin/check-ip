@@ -2,7 +2,10 @@
 
 var ipRangeCheck = require("ip-range-check");
 
-var validRegEx = /^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+// Each octet must be 0-255 written in decimal with no leading zeros. An octet
+// such as "012" is rejected because some systems (e.g. glibc on Linux) read a
+// leading zero as octal, so "012.0.0.1" would be used as 10.0.0.1, not 12.0.0.1.
+var validRegEx = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$/;
 
 
 // Bogons list from http://www.team-cymru.org/bogon-reference.html
@@ -32,7 +35,7 @@ function checkIp(ip){
     if (validRegEx.test(ip)) {
         answer.isValid = true;
 
-        // Boil off any leading zeros in each octet.
+        // Rebuild the IP from its octets. Leading zeros are rejected above, so this matches ip.
         var octet = ip.split(".");
         for (var i = 0 ; i < 4 ; i++ ){
             boiledArray.push(parseInt(octet[i], 10));
