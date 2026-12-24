@@ -102,5 +102,14 @@ describe('checkIp Unit Tests', function(){
       assert.equal(thisUnitTest.isPublicIp, false);
     });
   });
+  describe('isPublicIp false for a bogon that is not RFC1918 Test', function(){
+    // 100.100.1.1 is in 100.64.0.0/10, the shared address space for carrier-grade NAT (RFC 6598).
+    let thisUnitTest = checkIp('100.100.1.1');
+    it('should return isBogon true, isRfc1918 false and isPublicIp false', function(){
+      assert.equal(thisUnitTest.isBogon, true);
+      assert.equal(thisUnitTest.isRfc1918, false);
+      assert.equal(thisUnitTest.isPublicIp, false);
+    });
+  });
 
 });
