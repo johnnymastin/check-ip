@@ -4,7 +4,7 @@ check-ip
 
 A simple module that will take an IP address as input and perform the following:
  - Validate the IP address for proper format and number range
- - Remove any leading zeros in each octet 
+ - Reject any octet with a leading zero (such as `012`), which some systems read as octal
  - Return a tested ("boiled") IP address
  - Indicate if the IP address is part of the bogons list (https://en.wikipedia.org/wiki/Bogon_filtering)
  - Indicate if the IP address is part of the multicast IP range (https://en.wikipedia.org/wiki/IP_multicast)
@@ -75,15 +75,15 @@ if (!response.isValid) {
 }
 ```
 
- Here is example output demonstrating the module 'boiling' the leading zero off of the second octet of the supplied IP address:
+ Here is example output for an IP address with a leading zero in the second octet. It is not valid, because some systems read a leading zero as octal (on Linux, `10.020.30.40` is used as 10.16.30.40):
 ```javascript
 { originalIp: '10.020.30.40',
-  boiledIp: '10.20.30.40',
-  isValid: true,
-  isBogon: true,
+  boiledIp: false,
+  isValid: false,
+  isBogon: false,
   isApipa: false,
   isMulticast: false,
-  isRfc1918: true,
+  isRfc1918: false,
   isPublicIp: false }
 ```
 Testing
