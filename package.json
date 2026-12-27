@@ -3,6 +3,12 @@
   "version": "1.2.0",
   "license": "MIT",
   "author": "Johnny Mastin <Johnny.Mastin@gmail.com (https://github.com/johnnymastin)",
+  "contributors": [
+    {
+      "name": "Ernest G. Wilson II",
+      "url": "https://github.com/ernestgwilsonii"
+    }
+  ],
   "description": "Code that will validate an IP address for correct format and give additional information about the type of IP address.",
   "keywords": [
     "ip",
@@ -31,12 +37,6 @@
     "type": "git",
     "url": "https://github.com/johnnymastin/check-ip.git"
   },
-  "contributors": [
-    {
-      "name": "Ernest G. Wilson II",
-      "url": "https://github.com/ernestgwilsonii"
-    }
-  ],
   "bugs": {
     "url": "https://github.com/johnnymastin/check-ip/issues",
     "email": "Johnny.Mastin@gmail.com"
