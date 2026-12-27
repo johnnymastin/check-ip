@@ -31,6 +31,12 @@
     "type": "git",
     "url": "https://github.com/johnnymastin/check-ip.git"
   },
+  "contributors": [
+    {
+      "name": "Ernest G. Wilson II",
+      "url": "https://github.com/ernestgwilsonii"
+    }
+  ],
   "bugs": {
     "url": "https://github.com/johnnymastin/check-ip/issues",
     "email": "Johnny.Mastin@gmail.com"
